@@ -1,0 +1,50 @@
+# --- OS junk
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- IDE
+.idea/
+.vscode/
+*.iml
+
+# --- Python bytecode
+__pycache__/
+*.py[cod]
+*.pyd
+
+# --- Virtual envs & secrets
+.venv/
+venv/
+env/
+*.env
+.env*
+.python-version
+
+# --- Airflow runtime / локальные БД/логи
+airflow/
+logs/
+*.db
+*.sqlite
+
+# --- По умолчанию игнорим ВСЁ внутри data
+data/**
+
+# ---- Точечно РАЗРЕШАЕМ нужные подпапки и файлы
+!data/
+!data/models/
+!data/models/*.pkl
+
+!data/predictions/
+!data/predictions/predictions.csv
+!data/predictions/predictions_*.csv   # если у тебя бывают предикты с датой — оставь эту строку
+
+!data/test/
+!data/test/*.json
+
+!data/train/
+!data/train/homework.csv
+
+# --- Остальное ненужное
+*.log
+*.tmp
