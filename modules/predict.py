@@ -51,11 +51,21 @@ def make_predictions(model, all_dfs, pred_dir: Path):
     print(f"Predictions saved to {output_file}")
     return result
 
+def get_latest_model(models_dir: Path):
+    """Берёт самый свежий .pkl-файл из папки models"""
+    model_files = sorted(models_dir.glob("*.pkl"), key=lambda p: p.stat().st_mtime, reverse=True)
+    if not model_files:
+        raise FileNotFoundError(f"No model files found in {models_dir}")
+    return model_files[0]
+
 def predict():
-    data_dir = Path(__file__).resolve().parent.parent / "data"
+    data_dir = Path("/opt/airflow/data")
     test_dir = data_dir / "test"
     pred_dir = data_dir / "predictions"
-    model_path = data_dir / "models" / "cars_pipe_202509231630.pkl"
+    models_dir = data_dir / "models"
+
+    model_path = get_latest_model(models_dir)
+    print(f"Using model: {model_path.name}")
 
     model = load_model(model_path)
     all_dfs = load_test_data(test_dir)
